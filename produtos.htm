@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Produtos - CRS TÉC</title>
+	<link rel="stylesheet" href="style.css">
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<body>
+	<nav class="navbar">
+		<a href="javascript:history.back()" title="Voltar">
+			<span class="material-icons">arrow_back</span>
+			<span>Voltar</span>
+		</a>
+		<a href="index.htm" title="Início">
+			<span class="material-icons">home</span>
+			<span>Início</span>
+		</a>
+		<a href="produtos.htm" title="Produtos" class="active">
+			<span class="material-icons">shopping_bag</span>
+			<span>Produtos</span>
+		</a>
+		<a href="https://wa.me/5584981458265" target="_blank" title="WhatsApp">
+			<span class="material-icons">whatsapp</span>
+			<span>WhatsApp</span>
+		</a>
+	</nav>
+	<header class="header produtos-header">
+		<img src="logocrs.png" alt="Logo CRS Téc-Assistência Técnica" class="logo-produtos" />
+		<h1>Produtos & Acessórios</h1>
+	</header>
+	<main class="produtos-main">
+		<div class="produtos-pesquisa-container">
+			<input type="text" id="pesquisa-produto" class="produtos-pesquisa" placeholder="Pesquisar produto..." oninput="pesquisarProduto()" />
+		</div>
+		<h2 class="produtos-titulo">Confira nossos produtos e acessórios</h2>
+		<div class="produtos-lista">
+			<a href="fone.htm" class="produto-item">
+				<span class="material-icons produto-icon">headphones</span>
+				<span>Fones de ouvido</span>
+			</a>
+			<a href="carregador.htm" class="produto-item">
+				<span class="material-icons produto-icon">power</span>
+				<span>Carregador</span>
+			</a>
+			<a href="mouse.htm" class="produto-item">
+				<span class="material-icons produto-icon">mouse</span>
+				<span>Mouse</span>
+			</a>
+			<a href="cabos.htm" class="produto-item">
+				<span class="material-icons produto-icon">cable</span>
+				<span>Cabos de carregar</span>
+			</a>
+			<a href="pelicula.htm" class="produto-item">
+				<span class="material-icons produto-icon">flip_camera_android</span>
+				<span>Película 3D</span>
+			</a>
+			<a href="capinhas.htm" class="produto-item">
+				<span class="material-icons produto-icon">style</span>
+				<span>Capinhas</span>
+			</a>
+			<a href="maquininha.htm" class="produto-item">
+				<span class="material-icons produto-icon">content_cut</span>
+				<span>Maquininha</span>
+			</a>
+			<a href="pendrive.htm" class="produto-item">
+				<span class="material-icons produto-icon">usb</span>
+				<span>Pendrive</span>
+			</a>
+			<a href="carregadorveicular.htm" class="produto-item">
+				<span class="material-icons produto-icon">directions_car</span>
+				<span>Carregador veicular</span>
+			</a>
+		</div>
+	</main>
+	<script>
+	function pesquisarProduto() {
+		const termo = document.getElementById('pesquisa-produto').value.toLowerCase();
+		const itens = document.querySelectorAll('.produto-item');
+		itens.forEach(item => {
+			const texto = item.innerText.toLowerCase();
+			item.style.display = texto.includes(termo) ? '' : 'none';
+		});
+	}
+	</script>
+</body>
+</html>
